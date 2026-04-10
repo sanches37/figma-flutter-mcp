@@ -7,6 +7,7 @@ import {StdioServerTransport} from "@modelcontextprotocol/sdk/server/stdio.js";
 import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
 import { isInitializeRequest } from "@modelcontextprotocol/sdk/types.js";
 import {registerAllTools} from "./tools/index.js";
+import { getVariableBridge } from "./variable-bridge/index.js";
 import { Logger } from "./utils/logger.js";
 
 export function createServer(figmaApiKey: string) {
@@ -58,6 +59,9 @@ function extractFigmaApiKey(req: Request, fallbackApiKey?: string): string | nul
 
 export async function startMcpServer(figmaApiKey: string): Promise<void> {
     try {
+        const bridgePort = Number(process.env.VARIABLE_BRIDGE_PORT) || 3056;
+        await getVariableBridge().start(bridgePort);
+
         const server = createServer(figmaApiKey);
         const transport = new StdioServerTransport();
         await server.connect(transport);
