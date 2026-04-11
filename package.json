@@ -21,8 +21,7 @@
     "dev:remote": "tsx src/cli.ts --remote --port 3333",
     "changeset": "changeset add",
     "version": "changeset version && npm install --lockfile-only",
-    "release": "changeset publish",
-    "build:variable-bridge-plugin": "node plugin-variable-bridge/scripts/build.mjs"
+    "release": "changeset publish"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.0.0",
@@ -38,13 +37,11 @@
   "devDependencies": {
     "@changesets/changelog-github": "^0.5.1",
     "@changesets/cli": "^2.29.6",
-    "@figma/plugin-typings": "^1.124.0",
     "@types/cors": "^2.8.17",
     "@types/express": "^4.17.21",
     "@types/node": "^20.10.0",
     "@types/node-fetch": "^2.6.9",
     "@types/yargs": "^17.0.32",
-    "esbuild": "^0.28.0",
     "tsx": "^4.6.0",
     "typescript": "^5.3.0"
   },
