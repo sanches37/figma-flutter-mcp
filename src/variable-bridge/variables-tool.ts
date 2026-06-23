@@ -62,7 +62,9 @@ export function registerVariableBridgeTools(server: McpServer) {
       }
 
       try {
-        const data = (await bridge.request('enrichNodes', { nodeIds })) as Record<
+        // loadAllPagesAsync가 최초 호출 시 수십 초 걸릴 수 있음 (대형 파일)
+        // 이후 호출은 cached → 빠름. timeout을 넉넉히 60초로
+        const data = (await bridge.request('enrichNodes', { nodeIds }, 60000)) as Record<
           string,
           NodeEnrichment | null
         >;
